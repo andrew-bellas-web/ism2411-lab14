@@ -82,3 +82,16 @@ print(df.describe())
 df = df[df['quantity_sold'] != 9999]
 
 print(df.shape)
+
+# Exercise 7
+df.to_csv('data/clean_sales.csv', index=False)
+
+# Reload the CSV to check the data types.
+cleaned = pd.read_csv('data/clean_sales.csv')
+cleaned.info()
+
+# Parse dates because CSV files do not preserve datetime types.
+cleaned = pd.read_csv(
+    'data/clean_sales.csv', parse_dates=['order_date']
+)
+cleaned.info()
