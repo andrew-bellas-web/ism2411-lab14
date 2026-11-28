@@ -7,6 +7,10 @@
 # 2. My comments should explain why each cleaning decision
 # was made so it can be understood by someone else
 
+# 3. I was very surprised that the maximum quantity sold was 9999.
+# This was a placeholder that could overstate the sales revenue. 
+# I also noticed there was a negative revenue from returns.
+
 
 import pandas as pd
 
@@ -57,3 +61,24 @@ df['revenue'] = (
 ).round(2)
 
 print(df.dtypes)
+
+# Exercise 5
+print(df.duplicated().sum())
+
+# Remove duplicate rows to avoid counting the same sale twice.
+df = df.drop_duplicates()
+
+print(df.shape)
+
+# Exercise 6
+print(df.describe())
+
+# Negative revenue may represent customer returns.
+# A quantity of 9999 is suspicious because it is a placeholder
+# rather than an actual sales quantity.
+
+# Remove placeholder quantities to avoid overstating sales.
+# Keep negative revenues because they represent real returns.
+df = df[df['quantity_sold'] != 9999]
+
+print(df.shape)
